@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { orderSchema, systemPrompt, toExtraction } from "../src/lib/ai.ts";
+import { cleanTranscript, fixWord, orderSchema, systemPrompt, toExtraction } from "../src/lib/ai.ts";
 import { originAllowed } from "../src/lib/guard.ts";
 
 const text = "Bu, cabai rawit seperempat eh satu ons aja, sama kerupuk dua bungkus. Kirim besok jam 7, transfer ya. Ini Rina.";
@@ -58,4 +58,12 @@ test("only the site itself may call the API", () => {
   assert.equal(originAllowed(h({ origin: "https://tutur.example", host: "tutur.example" })), true);
   assert.equal(originAllowed(h({ origin: "https://evil.example", host: "tutur.example" })), false);
   assert.equal(originAllowed(h({ host: "tutur.example" })), false);
+});
+
+test("ejaan Whisper yang sering meleset dibetulkan", () => {
+  assert.equal(cleanTranscript("Hi, Buh Wati. It's Sarah from Jalan Palaagan number 12."), "Hi, Bu Wati. It's Sarah from Jalan Palagan number 12.");
+  assert.equal(fixWord("Buh", "Wati."), "Bu");
+  assert.equal(fixWord("Buh", "lagi"), "Buh");
+  assert.equal(fixWord("Palaagan,", ""), "Palagan,");
+  assert.equal(fixWord("kilo", ""), "kilo");
 });

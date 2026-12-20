@@ -77,6 +77,7 @@ export async function transcribe(key: string, audio: Blob, filename: string): Pr
         .filter((w) => typeof w.word === "string" && w.word.trim())
         .slice(0, 600)
         .map((w) => [round(w.start), round(w.end), w.word!.trim()]);
+      words.forEach((word, i) => (word[2] = fixWord(word[2], words[i + 1]?.[2] ?? "")));
       attempts.push({ model, result: "ok" });
       return { text, words: words.length ? words : spreadWords(text), model, attempts };
     } catch (error) {
@@ -90,11 +91,24 @@ function round(value: unknown): number {
   return Math.round((Number(value) || 0) * 100) / 100;
 }
 
+/** Ejaan Whisper yang sering meleset untuk nama di sekitar toko. */
+const SPELLING: [RegExp, string][] = [
+  [/\bPala+gan\b/gi, "Palagan"],
+  [/\bBuh\b(?= Wati)/g, "Bu"],
+];
+
+export function fixSpelling(text: string): string {
+  return SPELLING.reduce((out, [pattern, value]) => out.replace(pattern, value), text);
+}
+
+/** Sama seperti fixSpelling, tapi per kata (untuk transkrip karaoke). */
+export function fixWord(word: string, next: string): string {
+  if (/^buh$/i.test(word) && /^wati/i.test(next)) return "Bu";
+  return word.replace(/\bPala+gan\b/gi, "Palagan");
+}
+
 export function cleanTranscript(text: unknown): string {
-  return String(text || "")
-    .replace(/\s+/g, " ")
-    .trim()
-    .slice(0, 2000);
+  return fixSpelling(String(text || "").replace(/\s+/g, " ").trim()).slice(0, 2000);
 }
 
 
