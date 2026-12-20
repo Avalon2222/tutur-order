@@ -5,7 +5,7 @@
 ![Groq Whisper](https://img.shields.io/badge/Groq-Whisper%20%2B%20LLM-f55036)
 ![License: MIT](https://img.shields.io/badge/license-MIT-2ee59d)
 
-**Live demo: https://tutur-order.vercel.app**
+**Live demo: https://tutur-order.vercel.app** (mode AI aktif: Whisper + LLM di Groq)
 
 Pelanggan toko sayur kirim voice note WhatsApp: *"Bawang merah setengah kilo, terus cabai rawit seperempat. Eh, kebanyakan, satu ons aja deh. Ayam satu ekor, minta dipotong dua belas ya Bu."* Biasanya admin harus dengar ulang dua-tiga kali, menulis di buku, lalu menghitung. **Tutur** melakukannya dalam hitungan detik: transkrip, daftar barang dengan harga, alamat, jam antar, cara bayar, plus balasan konfirmasi yang siap dikirim.
 
