@@ -81,4 +81,4 @@ Rekaman hanya dikirim ke Groq untuk ditranskripsi dan tidak disimpan di server. 
 
 ## Lisensi
 
-MIT. Dibuat sebagai proyek konsep oleh [ADFA STONES](https://adfa-stones.vercel.app/?ref=tutur).
+MIT. Dibuat sebagai proyek konsep oleh [ADFA STONES](https://adfastones.com/?ref=tutur).

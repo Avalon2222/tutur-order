@@ -1,6 +1,6 @@
 import type { Flag, Lang, MarkKind, OrderStatus } from "./types.ts";
 
-export const STUDIO_URL = "https://adfa-stones.vercel.app/?ref=tutur";
+export const STUDIO_URL = "https://adfastones.com/?ref=tutur";
 
 const id = {
   conceptTag: "Proyek konsep",
