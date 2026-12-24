@@ -6,7 +6,7 @@ const HERO_BARS = [0.35, 0.6, 0.9, 0.5, 0.75, 1, 0.55, 0.8, 0.4, 0.7, 0.95, 0.6,
 
 export function Hero({ t, onPlay, onRecord }: { t: Strings; onPlay: () => void; onRecord: () => void }) {
   return (
-    <section className="hero" id="top">
+    <section className="hero">
       <div className="hero-copy">
         <span className="kicker">
           <SparkIcon size={14} /> {t.kicker}

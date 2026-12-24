@@ -2268,7 +2268,7 @@ main {
 
 @media (max-width: 1040px) {
   .hero {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     padding-top: 40px;
   }
   .nav {
