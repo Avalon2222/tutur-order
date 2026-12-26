@@ -3,7 +3,7 @@
 [![CI](https://github.com/Avalon2222/tutur-order/actions/workflows/ci.yml/badge.svg)](https://github.com/Avalon2222/tutur-order/actions/workflows/ci.yml)
 ![Next.js](https://img.shields.io/badge/Next.js-16-000?logo=nextdotjs)
 ![Groq Whisper](https://img.shields.io/badge/Groq-Whisper%20%2B%20LLM-f55036)
-![License: MIT](https://img.shields.io/badge/license-MIT-2ee59d)
+![License: all rights reserved](https://img.shields.io/badge/license-all%20rights%20reserved-2ee59d)
 
 **Live demo: https://tutur.adfastones.com** (mode AI aktif: Whisper + LLM di Groq)
 
@@ -81,4 +81,4 @@ Rekaman hanya dikirim ke Groq untuk ditranskripsi dan tidak disimpan di server. 
 
 ## Lisensi
 
-MIT. Dibuat sebagai proyek konsep oleh [ADFA STONES](https://adfastones.com/?ref=tutur).
+Hak cipta dilindungi, bukan open source. Lihat [LICENSE](LICENSE). Dibuat sebagai proyek konsep oleh [ADFA STONES](https://adfastones.com/?ref=tutur).
